@@ -25,53 +25,6 @@ Esta tabla resume, para cada clase, qué preguntas se plantearon en el draw.io, 
 | **Artifact** y sus especializaciones | **Literatura:** Zhou et al. (2026a) describe espacios de trabajo compartidos en los que requisitos, documentos de diseño y cambios de código son artefactos versionados que actúan como fronteras estandarizadas entre *planner*, *executor* y *critic*. **Conclusión:** Artifact es una unidad de información persistible, versionable y trazable que consumen, transforman o producen los componentes del framework. Las especializaciones se apoyan en una tabla del draw.io que registra, para cada tipo de artefacto, sus productores, consumidores y validadores en el corpus. Algunas de ellas no son estructuras canónicas del corpus, sino decisiones de unificación del framework. **Preguntas abiertas en el draw.io:** si SecurityReport debía ser una categoría general de informe, especializada en informes de verificación y de seguridad, y si ExecutionTrace podía incluir la cadena de razonamiento. El PIM v1 conserva solo SecurityReport, y el `README.md` excluye de ExecutionTrace el razonamiento interno privado. |
 | **Memory** y sus especializaciones | **Pregunta:** ¿cómo clasificar los tipos de memoria? **Literatura:** Besleaga (2026, GABBE) divide la memoria en de trabajo, episódica, semántica y procedural; Meng et al. (2026) recoge la taxonomía de CoALA con los mismos cuatro tipos. Bui (2026, OPENDEV) distingue la memoria de trabajo (información reciente para la decisión inmediata) de la episódica (resumen de la experiencia para razonamiento de largo alcance), y Zhou et al. (2026b) separa el contexto de trabajo de la experiencia episódica. **Conclusión:** no se modela una memoria de trabajo, porque Context ya cubre la vista activa de información relevante. La memoria semántica reúne conocimiento estable, según Zhou et al. (2026b), Navakoti y Navakoti (2026, DDC) y Ye et al. (2026, MCE). Una Skill puede materializar memoria procedural, según Besleaga (2026, GABBE), Meng et al. (2026), Zhou et al. (2026b), Cachero (2026, GAIA), Ye et al. (2026, MCE) y Bui (2026, OPENDEV). El atributo `memoryScope` (privado o compartido) del draw.io no pasó al PIM v1. |
 
-## 2. Glosario de clases
-
-| Clase | Definición | Origen |
-|---|---|---|
-| Agent | Instancia de ejecución configurada por un RoleProfile. Todos los agentes comparten una misma abstracción mínima, y su configuración operacional depende del perfil asignado. Produce y consume Handoffs. | Ambos |
-| RoleProfile | Configuración reusable que define la identidad y las responsabilidades de un rol. Declara capacidades, define contratos de entrada y salida y está restringida por políticas de acceso. | Ambos |
-| Capability | Lo que un rol sabe hacer, es decir, las operaciones que es capaz de realizar. Puede estar soportada por memoria procedural. | Ambos |
-| IOContract | Declaración asociada a un rol que establece qué tipos de artefactos puede recibir o producir. | Ambos |
-| IOContractEntry | Entrada de un IOContract que indica, para un tipo de artefacto, si es de entrada o de salida. | Ambos |
-| AccessPolicy | Política que indica sobre qué recursos puede actuar un rol y con qué nivel de acceso. | Ambos |
-| AccessRule | Regla de una AccessPolicy que indica la operación permitida (lectura, escritura o creación) sobre un tipo de artefacto. | Ambos |
-| Handoff | Ocurrencia concreta de coordinación: una interacción dirigida de un agente a otro, con una intención, un propósito y un estado. | Ambos |
-| HandoffIntent | Lo que se intenta lograr comunicativamente con un Handoff. En el PIM v1 toma los valores `DELEGATE_TASK`, `PROVIDE_RESULT`, `PROVIDE_FEEDBACK`, `ESCALATE`, `REQUEST_INFO` y `REQUEST_APPROVAL`. | Ambos |
-| HandoffStatus | Estado de un Handoff. Sus valores quedan abiertos en el PIM v1. | PIM v1 |
-| Context | Vista activa de la información relevante para una interacción concreta, ensamblada a partir de sus fuentes. | Ambos |
-| ContextSource | Fuente que un Context puede referenciar: un artefacto, memoria episódica o memoria semántica. | Ambos |
-| Artifact | Unidad de información persistible, versionable y trazable que los agentes consumen, transforman o producen. Al transferirse, se transfiere su referencia y no su contenido. | Ambos |
-| Specification | Intención y requisitos formalizados de una funcionalidad, como requisitos, criterios de aceptación o historias de usuario. | draw.io |
-| TaskList | **Pendiente de decisión.** El PIM v1 no la define; el `README.md` la ubica como una sección de la Specification que se aprueba junto con ella en S01. El draw.io la define como una "lista estructurada de información faltante o criterios que deben ser comprobados", pensada para el ciclo de DDC, lo que no corresponde a ese uso. | PIM v1 (sin definición) |
-| Codebase | Código fuente existente del sistema. | Ambos |
-| SystemMap | Vista estructural del sistema (componentes, dependencias, relaciones y archivos relevantes) que sirve para navegar la base de código. | draw.io |
-| TechnicalPlan | Propuesta técnica para implementar una funcionalidad: arquitectura, interfaces, componentes, restricciones y decisiones. | draw.io |
-| ChangeSet | Modificación realizada o propuesta sobre el sistema. | Ambos |
-| TestSuite | Conjunto lógico de pruebas y criterios ejecutables utilizados para la verificación. | Ambos |
-| SecurityReport | Informe resultante de la auditoría de seguridad. | PIM v1 |
-| ExecutionTrace | Evidencia observable de lo ocurrido durante una ejecución, como acciones, comandos, resultados, errores y pruebas. Nunca incluye el razonamiento interno privado. | Ambos |
-| Memory | Conocimiento o experiencia que persiste y puede recuperarse posteriormente. Se especializa en memoria episódica, semántica y procedural. | Ambos |
-| EpisodicMemory | Memoria de la experiencia de ejecuciones anteriores, útil para el razonamiento de largo alcance. | draw.io |
-| SemanticMemory | Conocimiento estable, como hechos del dominio, heurísticas generales y convenciones del proyecto. | draw.io |
-| ProceduralMemory | Conocimiento sobre cómo realizar clases de tareas, por ejemplo mediante Skills o guías. | Ambos |
-
-## 3. Glosario de atributos
-
-| Atributo | Definición | Origen |
-|---|---|---|
-| `id` (en todas las clases que lo tienen) | Identificador. Ninguna fuente lo define. | Ambos |
-| `RoleProfile.name`, `RoleProfile.purpose` | Nombre y propósito del rol. Ninguna fuente los define. | Ambos |
-| `Capability.name`, `Capability.description` | Nombre y descripción de la capacidad. Ninguna fuente los define. | Ambos |
-| `IOContractEntry.direction` | Dirección de la entrada: `INPUT` u `OUTPUT`. | Ambos |
-| `IOContractEntry.artifactType`, `AccessRule.artifactType` | Tipo de artefacto al que se aplica la entrada o la regla. | Ambos |
-| `AccessRule.operation` | Operación permitida: `READ`, `WRITE` o `CREATE`. | Ambos |
-| `Handoff.intent` | Intención del Handoff (ver HandoffIntent). | Ambos |
-| `Handoff.purpose` | Declaración breve de la intención que motiva la interacción y del efecto esperado sobre el receptor. No describe el estado del sistema ni reemplaza las restricciones o la evidencia del contexto. | Ambos (definición del draw.io) |
-| `Handoff.status` | Estado del Handoff (ver HandoffStatus). | Ambos |
-| `Context.summary` | Síntesis no autoritativa del estado, las decisiones, las restricciones y el conocimiento relevante para interpretar o ejecutar una interacción, obtenida a partir de las fuentes de contexto disponibles. | Ambos (definición del draw.io) |
-| `Memory.description` | Descripción de la memoria. Ninguna fuente la define. | Ambos |
-
 ## Referencias
 
 - Besleaga, A. N. (2026). *GABBE: A Neurocognitive Swarm Architecture for Agentic AI Software Engineering*.
@@ -84,3 +37,4 @@ Esta tabla resume, para cada clase, qué preguntas se plantearon en el draw.io, 
 - Ye, H., He, X., Arak, V., Dong, H. y Song, G. (2026). *Meta Context Engineering via Agentic Skill Evolution* (MCE).
 - Zhou, C., Tang, Y., Chen, K., Bai, X., Qi, S., Shen, L. y Zhang, M. (2026a). *From Fragmentation to Systematic Design: Architecting LLM-Based Multi-Agent Systems*.
 - Zhou, C., Chai, H., Chen, W., et al. (2026b). *Externalization in LLM Agents: A Unified Review of Memory, Skills, Protocols and Harness Engineering*.
+
