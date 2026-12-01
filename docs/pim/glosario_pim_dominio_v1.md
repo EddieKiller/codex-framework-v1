@@ -37,8 +37,6 @@ Esta tabla resume, para cada clase, qué preguntas se plantearon en el draw.io, 
 | AccessPolicy | Política que indica sobre qué recursos puede actuar un rol y con qué nivel de acceso. |
 | AccessRule | Regla de una AccessPolicy que indica la operación permitida (lectura, escritura o creación) sobre un tipo de artefacto. |
 | Handoff | Ocurrencia concreta de coordinación: una interacción dirigida de un agente a otro, con una intención, un propósito y un estado. |
-| HandoffIntent | Lo que se intenta lograr comunicativamente con un Handoff. Toma los valores `DELEGATE_TASK`, `PROVIDE_RESULT`, `PROVIDE_FEEDBACK`, `ESCALATE`, `REQUEST_INFO` y `REQUEST_APPROVAL`. |
-| HandoffStatus | Estado de un Handoff. Sus valores quedan abiertos en este PIM y se fijan en el PSM. |
 | Context | Vista activa de la información relevante para una interacción concreta, ensamblada a partir de sus fuentes. |
 | ContextSource | Fuente que un Context puede referenciar: un artefacto, memoria episódica o memoria semántica. |
 | Artifact | Unidad de información persistible, versionable y trazable que los agentes consumen, transforman o producen. Al transferirse, se transfiere su referencia y no su contenido. |
@@ -68,9 +66,9 @@ Esta tabla resume, para cada clase, qué preguntas se plantearon en el draw.io, 
 | `IOContractEntry.direction` | Dirección de la entrada: `INPUT` u `OUTPUT`. |
 | `IOContractEntry.artifactType`, `AccessRule.artifactType` | Tipo de artefacto al que se aplica la entrada o la regla. |
 | `AccessRule.operation` | Operación permitida: `READ`, `WRITE` o `CREATE`. |
-| `Handoff.intent` | Intención del Handoff (ver HandoffIntent). |
+| `Handoff.intent` | Intención del Handoff, es decir, lo que se intenta lograr comunicativamente con él. Toma los valores `DELEGATE_TASK`, `PROVIDE_RESULT`, `PROVIDE_FEEDBACK`, `ESCALATE`, `REQUEST_INFO` y `REQUEST_APPROVAL`. |
 | `Handoff.purpose` | Declaración breve de la intención que motiva la interacción y del efecto esperado sobre el receptor. No describe el estado del sistema ni reemplaza las restricciones o la evidencia del contexto. |
-| `Handoff.status` | Estado del Handoff (ver HandoffStatus). |
+| `Handoff.status` | Estado del Handoff. Sus valores quedan abiertos en este PIM y se fijan en el PSM. |
 | `Context.summary` | Síntesis no autoritativa del estado, las decisiones, las restricciones y el conocimiento relevante para interpretar o ejecutar una interacción, obtenida a partir de las fuentes de contexto disponibles. Que sea no autoritativa significa que no es una fuente de verdad: si difiere de las fuentes que resume, prevalecen las fuentes. |
 | `Memory.description` | Descripción de la memoria. |
 
