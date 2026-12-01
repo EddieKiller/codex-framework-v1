@@ -7,7 +7,7 @@ Las definiciones vienen de dos fuentes:
 - **draw.io**: el diagrama de elaboración del PIM, que se conserva como antecedente en [`elaboracion/proceso de diseño_Domain_Diagram_PIM.drawio`](<elaboracion/proceso de diseño_Domain_Diagram_PIM.drawio>) y su imagen en [`elaboracion/proceso de diseño_Domain_Diagram_PIM.png`](<elaboracion/proceso de diseño_Domain_Diagram_PIM.png>). Contiene las preguntas, las citas a la literatura y las conclusiones con que se decidió el modelo.
 - **PIM v1**: el diagrama de dominio del `README.md`, sus notas y el texto de ese archivo.
 
-Cuando una definición aparece en las dos fuentes, se marca como "Ambos". El glosario incluye solo las clases y atributos del PIM v1. Las ideas del draw.io que no llegaron al modelo se mencionan únicamente en la tabla de discusión, como propuestas descartadas o preguntas abiertas.
+El glosario incluye solo las clases y atributos del PIM v1. Las ideas del draw.io que no llegaron al modelo se mencionan únicamente en la tabla de discusión, como propuestas descartadas o preguntas abiertas.
 
 ## 1. Justificación y discusión de las clases
 
@@ -24,6 +24,55 @@ Esta tabla resume, para cada clase, qué preguntas se plantearon en el draw.io, 
 | **ContextSource** | **Pregunta:** ¿el contexto depende del Handoff o sus fuentes son independientes? ¿Son artefactos? **Literatura:** Ye et al. (2026, MCE) representa el contexto como funciones y colecciones de archivos reutilizables; Navakoti y Navakoti (2026, DDC) construye una base persistente y reutilizable; y Zhou et al. (2026b) distingue estado persistente, memoria y contexto. Meng et al. (2026) describe cómo el documento de salida de un agente pasa a ser la entrada del siguiente; Zhou et al. (2026a) describe arquitecturas de pizarra en las que se publican y consumen requisitos, código y otros artefactos; y Piskala (2026) describe una cadena en la que cada fase produce un artefacto que guía la siguiente. **Conclusión:** los artefactos no existen solo dentro del Handoff, sino que son fuentes de contexto independientes. La memoria semántica también es una fuente de contexto, porque su función es ser conocimiento persistente que se recupera cuando es pertinente. ContextSource no es una estructura canónica del corpus, sino una abstracción que unifica estas fuentes. |
 | **Artifact** y sus especializaciones | **Literatura:** Zhou et al. (2026a) describe espacios de trabajo compartidos en los que requisitos, documentos de diseño y cambios de código son artefactos versionados que actúan como fronteras estandarizadas entre *planner*, *executor* y *critic*. **Conclusión:** Artifact es una unidad de información persistible, versionable y trazable que consumen, transforman o producen los componentes del framework. Las especializaciones se apoyan en una tabla del draw.io que registra, para cada tipo de artefacto, sus productores, consumidores y validadores en el corpus. Algunas de ellas no son estructuras canónicas del corpus, sino decisiones de unificación del framework. **Preguntas abiertas en el draw.io:** si SecurityReport debía ser una categoría general de informe, especializada en informes de verificación y de seguridad, y si ExecutionTrace podía incluir la cadena de razonamiento. El PIM v1 conserva solo SecurityReport, y el `README.md` excluye de ExecutionTrace el razonamiento interno privado. |
 | **Memory** y sus especializaciones | **Pregunta:** ¿cómo clasificar los tipos de memoria? **Literatura:** Besleaga (2026, GABBE) divide la memoria en de trabajo, episódica, semántica y procedural; Meng et al. (2026) recoge la taxonomía de CoALA con los mismos cuatro tipos. Bui (2026, OPENDEV) distingue la memoria de trabajo (información reciente para la decisión inmediata) de la episódica (resumen de la experiencia para razonamiento de largo alcance), y Zhou et al. (2026b) separa el contexto de trabajo de la experiencia episódica. **Conclusión:** no se modela una memoria de trabajo, porque Context ya cubre la vista activa de información relevante. La memoria semántica reúne conocimiento estable, según Zhou et al. (2026b), Navakoti y Navakoti (2026, DDC) y Ye et al. (2026, MCE). Una Skill puede materializar memoria procedural, según Besleaga (2026, GABBE), Meng et al. (2026), Zhou et al. (2026b), Cachero (2026, GAIA), Ye et al. (2026, MCE) y Bui (2026, OPENDEV). El atributo `memoryScope` (privado o compartido) del draw.io no pasó al PIM v1. |
+
+## 2. Glosario de clases
+
+| Clase | Definición |
+|---|---|
+| Agent | Instancia de ejecución configurada por un RoleProfile. Todos los agentes comparten una misma abstracción mínima, y su configuración operacional depende del perfil asignado. Produce y consume Handoffs. |
+| RoleProfile | Configuración reusable que define la identidad y las responsabilidades de un rol. Declara capacidades, define contratos de entrada y salida y está restringida por políticas de acceso. |
+| Capability | Lo que un rol sabe hacer, es decir, las operaciones que es capaz de realizar. Puede estar soportada por memoria procedural. |
+| IOContract | Declaración asociada a un rol que establece qué tipos de artefactos puede recibir o producir. |
+| IOContractEntry | Entrada de un IOContract que indica, para un tipo de artefacto, si es de entrada o de salida. |
+| AccessPolicy | Política que indica sobre qué recursos puede actuar un rol y con qué nivel de acceso. |
+| AccessRule | Regla de una AccessPolicy que indica la operación permitida (lectura, escritura o creación) sobre un tipo de artefacto. |
+| Handoff | Ocurrencia concreta de coordinación: una interacción dirigida de un agente a otro, con una intención, un propósito y un estado. |
+| HandoffIntent | Lo que se intenta lograr comunicativamente con un Handoff. Toma los valores `DELEGATE_TASK`, `PROVIDE_RESULT`, `PROVIDE_FEEDBACK`, `ESCALATE`, `REQUEST_INFO` y `REQUEST_APPROVAL`. |
+| HandoffStatus | Estado de un Handoff. Sus valores quedan abiertos en este PIM y se fijan en el PSM. |
+| Context | Vista activa de la información relevante para una interacción concreta, ensamblada a partir de sus fuentes. |
+| ContextSource | Fuente que un Context puede referenciar: un artefacto, memoria episódica o memoria semántica. |
+| Artifact | Unidad de información persistible, versionable y trazable que los agentes consumen, transforman o producen. Al transferirse, se transfiere su referencia y no su contenido. |
+| Specification | Intención y requisitos formalizados de una funcionalidad, como requisitos, criterios de aceptación o historias de usuario. |
+| TaskList | Lista de tareas de la funcionalidad, revisada en S01. |
+| Codebase | Código fuente existente del sistema. |
+| SystemMap | Vista estructural del sistema (componentes, dependencias, relaciones y archivos relevantes) que sirve para navegar la base de código. |
+| TechnicalPlan | Propuesta técnica para implementar una funcionalidad: arquitectura, interfaces, componentes, restricciones y decisiones. |
+| ChangeSet | Modificación realizada o propuesta sobre el sistema. |
+| TestSuite | Conjunto lógico de pruebas y criterios ejecutables utilizados para la verificación. |
+| SecurityReport | Informe resultante de la auditoría de seguridad. |
+| ExecutionTrace | Evidencia observable de lo ocurrido durante una ejecución, como acciones, comandos, resultados, errores y pruebas. Nunca incluye el razonamiento interno privado. |
+| Memory | Conocimiento o experiencia que persiste y puede recuperarse posteriormente. Se especializa en memoria episódica, semántica y procedural. |
+| EpisodicMemory | Memoria de la experiencia de ejecuciones anteriores, útil para el razonamiento de largo alcance. |
+| SemanticMemory | Conocimiento estable, como hechos del dominio, heurísticas generales y convenciones del proyecto. |
+| ProceduralMemory | Conocimiento sobre cómo realizar una tarea o tareas de forma concreta, por ejemplo mediante Skills o guías. |
+
+## 3. Glosario de atributos
+
+| Atributo | Definición |
+|---|---|
+| `id` (en todas las clases que lo tienen) | Identificador de la instancia. |
+| `RoleProfile.name` | Nombre del rol. |
+| `RoleProfile.purpose` | Propósito del rol. |
+| `Capability.name` | Nombre de la capacidad. |
+| `Capability.description` | Descripción de la capacidad. |
+| `IOContractEntry.direction` | Dirección de la entrada: `INPUT` u `OUTPUT`. |
+| `IOContractEntry.artifactType`, `AccessRule.artifactType` | Tipo de artefacto al que se aplica la entrada o la regla. |
+| `AccessRule.operation` | Operación permitida: `READ`, `WRITE` o `CREATE`. |
+| `Handoff.intent` | Intención del Handoff (ver HandoffIntent). |
+| `Handoff.purpose` | Declaración breve de la intención que motiva la interacción y del efecto esperado sobre el receptor. No describe el estado del sistema ni reemplaza las restricciones o la evidencia del contexto. |
+| `Handoff.status` | Estado del Handoff (ver HandoffStatus). |
+| `Context.summary` | Síntesis no autoritativa del estado, las decisiones, las restricciones y el conocimiento relevante para interpretar o ejecutar una interacción, obtenida a partir de las fuentes de contexto disponibles. Que sea no autoritativa significa que no es una fuente de verdad: si difiere de las fuentes que resume, prevalecen las fuentes. |
+| `Memory.description` | Descripción de la memoria. |
 
 ## Referencias
 
